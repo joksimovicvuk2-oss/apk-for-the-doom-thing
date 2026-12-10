@@ -1,6 +1,7 @@
 [app]
 title = Doom Audio Player
 package.name = doomaudioplayer
+android.build_tools_version = 34.0.0
 package.domain = org.doomaudio
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,mp3,m4a
