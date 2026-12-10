@@ -31,14 +31,17 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
-      - name: Cache Buildozer global directory
-        uses: actions/cache@v4
-        with:
-          path: ~/.buildozer
-          key: buildozer-global-${{ hashFiles('buildozer.spec') }}
-
       - name: Build Debug APK
         run: |
+          yes | buildozer -v android debug || true
+          SDKMANAGER="$HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -f "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$HOME/.buildozer/android/platform/android-sdk" -name "sdkmanager" -type f | head -n 1)
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$HOME/.buildozer/android/platform/android-sdk" "platforms;android-33" "build-tools;34.0.0" || true
+          fi
           yes | buildozer -v android debug
 
       - name: Upload APK Artifact
